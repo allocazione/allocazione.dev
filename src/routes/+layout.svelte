@@ -1,65 +1,34 @@
-<script>
+<script lang="ts">
   import { onMount } from "svelte";
-  import { fade } from "svelte/transition";
-  import { onNavigate, afterNavigate } from "$app/navigation";
-  import "../app.css";
-  import "$lib/locales/i18n.js";
-  import Nav from "$lib/components/ui/Nav.svelte";
-  import { siteConfig } from "$lib/config.js";
-  import { isLoading, waitLocale, locale } from "svelte-i18n";
+  import { onNavigate } from "$app/navigation";
 
-  let { children } = $props();
-  let localeLoaded = $state(false);
+  import "../styles/global.css";
 
-  onMount(async () => {
-    await waitLocale();
-    localeLoaded = true;
-  });
+  import { restoreLocale } from "#lib/locales/i18n.ts";
+  import Nav from "#lib/components/navigation/Nav.svelte";
+  import PageMetadata from "#lib/components/metadata/PageMetadata.svelte";
+  import type { LayoutProps } from "./$types";
 
-  // Pick a random description at build time (and client side during hydration)
-  const randomDescription =
-    siteConfig.descriptions[
-      Math.floor(Math.random() * siteConfig.descriptions.length)
-    ];
+  let { children }: LayoutProps = $props();
 
-  afterNavigate(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+  onMount(() => {
+    restoreLocale();
   });
 
   onNavigate((navigation) => {
-    if (!document.startViewTransition) return;
-
-    const isMobile = window.innerWidth < 768;
-    if (isMobile) return;
+    if (!document.startViewTransition || matchMedia("(width < 768px)").matches) return;
 
     return new Promise((resolve) => {
-      document.startViewTransition(async () => {
+      const transition = document.startViewTransition(async () => {
         resolve();
         await navigation.complete;
       });
+      transition.updateCallbackDone.catch(resolve);
     });
   });
-
-
 </script>
 
-<svelte:head>
-  <meta name="description" content={randomDescription} />
-  <meta property="og:description" content={randomDescription} />
-  <meta name="twitter:description" content={randomDescription} />
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sel",
-      "jobTitle": "Cybersecurity Researcher",
-      "url": "https://allocazione.dev",
-      "sameAs": ["https://github.com/allocazione", "https://t.me/seleneftw"],
-      "description": "Cybersecurity Intern, Malware Researcher and Linux Tinkerer specializing in low-level systems and security."
-    }
-  </script>
-</svelte:head>
+<PageMetadata />
 
 <a
   href="#main-content"
@@ -70,56 +39,31 @@
 
 <div class="overlay" aria-hidden="true"></div>
 
-<svg
-  width="0"
-  height="0"
-  class="absolute pointer-events-none"
-  aria-hidden="true"
->
+<svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
   <filter id="ambilight" width="200%" height="200%" x="-50%" y="-50%">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="blur"
-    ></feGaussianBlur>
-    <feColorMatrix in="blur" type="saturate" values="2" result="saturated"
-    ></feColorMatrix>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="blur"></feGaussianBlur>
+    <feColorMatrix in="blur" type="saturate" values="2" result="saturated"></feColorMatrix>
     <feComponentTransfer in="saturated">
       <feFuncA type="linear" slope="0.6"></feFuncA>
     </feComponentTransfer>
   </filter>
 </svg>
 
-<div
-  class="min-h-screen flex flex-col items-center justify-between font-inter relative w-full"
->
+<div class="min-h-screen flex flex-col items-center justify-between font-inter relative w-full">
   <div
     class="fixed top-0 inset-x-0 h-125 bg-linear-to-b from-white/2 to-transparent pointer-events-none z-0"
   ></div>
 
-  <div
-    id="main-content"
-    class="relative z-60 w-full max-w-6xl mx-auto px-6 lg:px-8 flex flex-col min-h-screen"
-  >
+  <div class="relative z-60 w-full max-w-6xl mx-auto px-6 lg:px-8 flex flex-col min-h-screen">
     <Nav />
 
     <main
-      class="grow flex flex-col justify-center py-20 relative w-full transition-all duration-500 {localeLoaded
-        ? 'opacity-100'
-        : 'opacity-0 invisible pointer-events-none'}"
+      id="main-content"
+      tabindex="-1"
+      class="grow flex flex-col justify-center py-20 relative w-full"
     >
-      {#key $locale}
-        {@render children()}
-      {/key}
+      {@render children()}
     </main>
-
-    {#if !localeLoaded}
-      <div
-        out:fade={{ duration: 300 }}
-        class="fixed inset-0 z-100 flex items-center justify-center bg-bg-dark pointer-events-none"
-      >
-        <div
-          class="w-8 h-8 border-2 border-accent/20 border-t-accent rounded-full animate-spin"
-        ></div>
-      </div>
-    {/if}
   </div>
 </div>
 

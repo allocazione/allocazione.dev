@@ -1,31 +1,21 @@
-<script>
-  import "$lib/locales/i18n.js";
-  import { siteConfig } from "$lib/config.js";
+<script lang="ts">
   import { t, json } from "svelte-i18n";
 
+  import { siteConfig } from "#lib/config.ts";
+  import type englishMessages from "#lib/locales/data/en.json";
+
+  type UsesCategory = (typeof englishMessages.uses.categories)[number];
+
   const { lastUpdated } = siteConfig;
-  
-  const categories = $derived($json("uses.categories") || []);
-  const randomDescription = siteConfig.descriptions[Math.floor(Math.random() * siteConfig.descriptions.length)];
+
+  const categories = $derived(($json("uses.categories") as UsesCategory[] | undefined) ?? []);
 </script>
 
-<svelte:head>
-  <title>{$t('uses.title')}</title>
-  <meta property="og:title" content={$t('uses.title')} />
-  <meta name="description" content={randomDescription} />
-  <meta property="og:description" content={randomDescription} />
-  <meta name="twitter:description" content={randomDescription} />
-</svelte:head>
-
 <div class="w-full pt-12 pb-24">
-  <div
-    class="mb-16 animate-page-in"
-  >
+  <div class="mb-16 animate-page-in">
     <div class="flex items-center justify-between mb-4">
-      <h1
-        class="font-['Space_Mono'] text-accent text-2xl lowercase tracking-widest"
-      >
-        {$t('uses.header')}
+      <h1 class="font-space-mono text-accent text-2xl lowercase tracking-widest">
+        {$t("uses.header")}
       </h1>
       {#if lastUpdated}
         <div class="flex items-center gap-2 opacity-50">
@@ -36,41 +26,31 @@
             stroke="currentColor"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
-            ><path
+          >
+            <path
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
               d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path></svg
-          >
-          <span
-            class="text-[10px] text-gray-500 font-['Space_Mono'] tracking-widest lowercase"
-            >{$t('uses.last_updated', { values: { date: lastUpdated } })}</span
-          >
+            ></path>
+          </svg>
+          <span class="text-[10px] text-gray-500 font-space-mono tracking-widest lowercase">
+            {$t("uses.last_updated", { values: { date: lastUpdated } })}
+          </span>
         </div>
       {/if}
     </div>
-    <p
-      class="text-gray-400 font-light text-sm max-w-xl leading-loose lowercase"
-    >
-      {$t('uses.description')}
+    <p class="text-gray-400 font-light text-sm max-w-xl leading-loose lowercase">
+      {$t("uses.description")}
     </p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 animate-page-in">
-    {#each categories as category, i}
+    {#each categories as category}
       <div
-        class="bg-[#0f0f0f]/80 backdrop-blur-xl border border-[#252525] rounded-4xl p-8 group relative overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-[0_0_15px_rgba(var(--accent-rgb),0.03)]"
+        class="bg-[#0f0f0f]/80 backdrop-blur-xl border border-[#252525] rounded-4xl p-8 group relative overflow-hidden shadow-2xl transition-shadow duration-500 hover:shadow-[0_0_15px_rgba(var(--accent-rgb),0.03)]"
       >
-        <div
-          aria-hidden="true"
-          class="absolute -top-12 -right-12 w-24 h-24 bg-accent/5 rounded-full blur-2xl pointer-events-none opacity-0"
-        ></div>
-
-        <h2
-          class="text-accent text-xs tracking-[0.2em] font-light lowercase mb-8 flex items-center gap-3"
-        >
-          <span class="w-2 h-2 rounded-full bg-accent/30"></span>
+        <h2 class="text-accent text-xs tracking-[0.2em] font-light lowercase mb-8">
           {category.title}
         </h2>
 
@@ -82,7 +62,7 @@
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-300 text-sm font-medium lowercase tracking-wide font-['Space_Mono'] hover:text-accent transition-colors duration-300 inline-flex items-center gap-2 group/link"
+                  class="text-gray-300 text-sm font-medium lowercase tracking-wide font-space-mono hover:text-accent transition-colors duration-300 inline-flex items-center gap-2 group/link"
                 >
                   {item.name}
                   <svg
@@ -92,24 +72,25 @@
                     stroke="currentColor"
                     viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg"
-                    ><path
+                  >
+                    <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke-width="2"
                       d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    ></path></svg
-                  >
+                    ></path>
+                  </svg>
                 </a>
               {:else}
                 <span
-                  class="text-gray-300 text-sm font-medium lowercase tracking-wide font-['Space_Mono']"
-                  >{item.name}</span
+                  class="text-gray-300 text-sm font-medium lowercase tracking-wide font-space-mono"
                 >
+                  {item.name}
+                </span>
               {/if}
-              <span
-                class="text-gray-500 text-xs font-light lowercase leading-relaxed"
-                >{item.description}</span
-              >
+              <span class="text-gray-500 text-xs font-light lowercase leading-relaxed">
+                {item.description}
+              </span>
             </div>
           {/each}
         </div>
@@ -119,10 +100,9 @@
     <div
       class="bg-[#0f0f0f]/40 border border-[#252525] border-dashed rounded-4xl p-8 flex items-center justify-center"
     >
-      <span
-        class="text-gray-600 text-xs font-['Space_Mono'] tracking-widest lowercase animate-pulse"
-        >{$t('uses.pending')}</span
-      >
+      <span class="text-gray-600 text-xs font-space-mono tracking-widest lowercase animate-pulse">
+        {$t("uses.pending")}
+      </span>
     </div>
   </div>
 </div>

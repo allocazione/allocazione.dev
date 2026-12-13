@@ -6,17 +6,19 @@
     "contact": "contacto"
   },
   "home": {
-    "title": "@seleneftw / inicio",
+    "title": "{name} ({handle}) | Portafolio de ciberseguridad",
+    "meta_description": "Portfolio de {name} ({handle}), con trabajos en investigación de malware, sistemas de bajo nivel y herramientas forenses.",
     "greeting": "hola, soy {name}.",
     "short_for": "abreviatura de Selene",
     "who_am_i": "¿quién soy?",
-    "about_p1": "mi enfoque es la investigación e el desarrollo de <span class=\"text-gray-200\">sistemas de bajo nivel</span> y <span class=\"text-gray-200\">seguridad</span>. disfruto del desafío técnico de optimizar <span class=\"text-gray-200\">arquitecturas de alta concurrencia</span> y desarrollar <span class=\"text-gray-200\">metodologías forénsicas</span> que realmente escalen. paso la mayor parte de mi tiempo trabajando con <span class=\"text-gray-200\">C, Rust, Go y Python</span> para construir sistemas que sean tanto eficientes como seguros en memoria.",
-    "about_p2": "creo en la <span class=\"text-gray-200\">integridad técnica</span>, la <span class=\"text-gray-200\">seguridad por diseño</span> y me enfoco en la <span class=\"text-gray-200\">investigación rigurosa de vulnerabilidades</span> para construir herramientas que no solo resuelvan problemas, sino que también aseguren que estén construidas para la velocidad y la eficiencia.",
+    "about_p1": "mi enfoque es la investigación e el desarrollo de [[sistemas de bajo nivel]] y [[seguridad]]. disfruto del desafío técnico de optimizar [[arquitecturas de alta concurrencia]] y desarrollar [[metodologías forénsicas]] que realmente escalen. paso la mayor parte de mi tiempo trabajando con [[C, Rust, Go y Python]] para construir sistemas que sean tanto eficientes como seguros en memoria.",
+    "about_p2": "creo en la [[integridad técnica]], la [[seguridad por diseño]] y me enfoco en la [[investigación rigurosa de vulnerabilidades]] para construir herramientas que no solo resuelvan problemas, sino que también aseguren que estén construidas para la velocidad y la eficiencia.",
     "footer": "// i'll lose the beat to be complete and fall<br> // i'll be human after all"
   },
   "projects": {
-    "title": "@seleneftw / proyectos",
-    "header": "el archivo.",
+    "title": "Proyectos de código abierto | {name}",
+    "meta_description": "Explora los proyectos, experimentos y contribuciones de {name} en GitHub, con un desglose por lenguaje y enlaces al código fuente.",
+    "header": "el archivo",
     "description": "una colección de proyectos, experimentos y contribuciones de código abierto extraídas directamente de mi github.",
     "language_breakdown": "desglose de lenguajes",
     "analyzed_repos": "{count} repos analizados",
@@ -24,8 +26,9 @@
     "own_website": "this very own website source code!"
   },
   "contact": {
-    "title": "@seleneftw / contacto",
-    "header": "contacto.",
+    "title": "Contacto con {name} | Investigación y desarrollo",
+    "meta_description": "Contacta con {name} para colaborar en investigación de seguridad y desarrollo de software. Encuentra su correo y sus perfiles sociales.",
+    "header": "contacto",
     "subheader": "disponible para colaboraciones de investigación estratégica, compromisos de desarrollo de software y consultoría de seguridad técnica.",
     "reach_out": "escríbeme por correo electrónico o mensaje directo para colaboraciones, preguntas o simplemente para decir hola.",
     "availability": "disponibilidad",
@@ -38,8 +41,9 @@
     "waiting_signal": "// waiting for signal"
   },
   "uses": {
-    "title": "@seleneftw / uses",
-    "header": "/uses.",
+    "title": "Entorno de desarrollo y herramientas | {name}",
+    "meta_description": "Descubre el equipo de desarrollo e investigación de {name}: Linux, herramientas de terminal, hardware y software.",
+    "header": "/uses",
     "last_updated": "última actualización: {date}",
     "description": "una colección de herramientas, hardware y software en uso a diario para construir sistemas y pasar el tempo libre.",
     "pending": "// conexión pendiente...",
@@ -47,53 +51,133 @@
       {
         "title": "setup",
         "items": [
-          { "name": "OS", "description": "Fedora Linux, Ubuntu Server, Windows 10", "url": "#" },
-          { "name": "WM/DE", "description": "GNOME, Niri + MangoWM", "url": "#" },
-          { "name": "Terminal", "description": "Alacritty", "url": "https://alacritty.org" },
-          { "name": "Shell", "description": "fish", "url": "https://fishshell.com" }
+          {
+            "name": "OS",
+            "description": "Deuvan Linux, Ubuntu Server, Windows 10 IoT LTSC",
+            "url": "#"
+          },
+          {
+            "name": "WM/DE",
+            "description": "GNOME, Niri + MangoWM",
+            "url": "#"
+          },
+          {
+            "name": "Terminal",
+            "description": "Ghostty",
+            "url": "https://ghostty.org"
+          },
+          {
+            "name": "Shell",
+            "description": "fish",
+            "url": "https://fishshell.com"
+          }
         ]
       },
       {
         "title": "editor",
         "items": [
           { "name": "Editor", "description": "Zed", "url": "https://zed.dev" },
-          { "name": "Tema", "description": "Nord", "url": "https://www.nordtheme.com/" },
-          { "name": "Fuente", "description": "Adwaita", "url": "https://github.com/GNOME/adwaita-fonts" }
+          {
+            "name": "Tema",
+            "description": "Nord",
+            "url": "https://www.nordtheme.com/"
+          },
+          {
+            "name": "Fuente",
+            "description": "Adwaita",
+            "url": "https://github.com/GNOME/adwaita-fonts"
+          }
         ]
       },
       {
         "title": "hardware",
         "items": [
-          { "name": "CPU", "description": "Intel Core i7-10700k", "url": "https://www.intel.com/content/www/us/en/products/sku/199335/intel-core-i710700k-processor-16m-cache-up-to-5-10-ghz/specifications.html" },
-          { "name": "GPU", "description": "NVIDIA GeForce RTX 3070", "url": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3070-out-now/" },
-          { "name": "Monitor 1", "description": "BenQ Zowie XL2411P", "url": "#" },
-          { "name": "Monitor 2", "description": "LG UltraGear 24GN600-B", "url": "#" },
+          {
+            "name": "CPU",
+            "description": "Intel Core i7-10700k",
+            "url": "https://www.intel.com/content/www/us/en/products/sku/199335/intel-core-i710700k-processor-16m-cache-up-to-5-10-ghz/specifications.html"
+          },
+          {
+            "name": "GPU",
+            "description": "NVIDIA GeForce RTX 3070",
+            "url": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3070-out-now/"
+          },
+          {
+            "name": "Monitor 1",
+            "description": "BenQ Zowie XL2411P",
+            "url": "#"
+          },
+          {
+            "name": "Monitor 2",
+            "description": "LG UltraGear 24GN600-B",
+            "url": "#"
+          },
           { "name": "Escritorio", "description": "Hecho a medida", "url": "#" },
-          { "name": "Silla", "description": "SecretLab Titan Evo 2022", "url": "https://secretlab.co/products/titan-evo-2022-series" }
+          {
+            "name": "Silla",
+            "description": "SecretLab Titan Evo 2022",
+            "url": "https://secretlab.co/products/titan-evo-2022-series"
+          }
         ]
       },
       {
         "title": "teclado + ratón",
         "items": [
-          { "name": "Teclado", "description": "Wooting 80HE", "url": "https://wooting.io/80he" },
-          { "name": "Interruptores", "description": "Wooting Lekker V2 Switches", "url": "https://wooting.io/lekker-switches" },
-          { "name": "Ratón", "description": "Razer Viper V3 Pro", "url": "https://www.razer.com/gaming-mice/razer-viper-v3-pro" }
+          {
+            "name": "Teclado",
+            "description": "Wooting 80HE",
+            "url": "https://wooting.io/80he"
+          },
+          {
+            "name": "Interruptores",
+            "description": "Wooting Lekker V2 Switches",
+            "url": "https://wooting.io/lekker-switches"
+          },
+          {
+            "name": "Ratón",
+            "description": "Logitech Pro X2 Superstrike",
+            "url": "https://www.logitechg.com/en-us/shop/p/pro-x2-superstrike-mouse.910-007700"
+          }
         ]
       },
       {
         "title": "audio",
         "items": [
-          { "name": "Auriculares", "description": "Byerdynamic DT 990 PRO", "url": "https://north-america.beyerdynamic.com/p/dt-990-pro" },
-          { "name": "Micrófono", "description": "HyperX Quadcast S", "url": "https://row.hyperx.com/products/hyperx-quadcast-s-usb-microphone" }
+          {
+            "name": "Auriculares",
+            "description": "Byerdynamic DT 990 PRO",
+            "url": "https://north-america.beyerdynamic.com/p/dt-990-pro"
+          },
+          {
+            "name": "Micrófono",
+            "description": "HyperX Quadcast S",
+            "url": "https://row.hyperx.com/products/hyperx-quadcast-s-usb-microphone"
+          }
         ]
       },
       {
         "title": "software",
         "items": [
-          { "name": "Navegador", "description": "Floorp / Thorium", "url": "#" },
-          { "name": "Música", "description": "Spotify", "url": "https://open.spotify.com/" },
-          { "name": "Notas", "description": " Obsidian", "url": "https://obsidian.md/" },
-          { "name": "Gestor de Contraseñas", "description": "2FAS Pass", "url": "https://2fas.com/" }
+          {
+            "name": "Navegador",
+            "description": "Helium",
+            "url": "https://helium.computer/"
+          },
+          {
+            "name": "Música",
+            "description": "Spotify",
+            "url": "https://open.spotify.com/"
+          },
+          {
+            "name": "Notas",
+            "description": " Obsidian",
+            "url": "https://obsidian.md/"
+          },
+          {
+            "name": "Gestor de Contraseñas",
+            "description": "Bitwarden + Vaultwarden",
+            "url": "https://bitwarden.com/"
+          }
         ]
       }
     ]

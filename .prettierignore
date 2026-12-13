@@ -1,0 +1,5 @@
+/.svelte-kit/
+/build/
+/.playwright-mcp/
+/.vscode/
+/bun.lock

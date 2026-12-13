@@ -1,31 +1,36 @@
 {
-	"name": "allocazione.dev",
-	"private": true,
-	"version": "1.0.0",
-	"type": "module",
-	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''"
-	},
-	"devDependencies": {
-		"@sveltejs/adapter-auto": "^7.0.1",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.60.1",
-		"@sveltejs/vite-plugin-svelte": "^7.0.0",
-		"@tailwindcss/vite": "^4.2.2",
-		"svelte": "^5.55.0",
-		"tailwindcss": "^4.2.2",
-		"vite": "^8.0.5"
-	},
-	"dependencies": {
-		"animejs": "^4.3.6",
-		"simple-icons": "^16.13.0",
-		"svelte-i18n": "^4.0.1"
-	},
-	"overrides": {
-		"cookie": "^0.7.0",
-		"esbuild": "^0.27.4"
-	}
+  "name": "allocazione.dev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "bun run --bun vite dev",
+    "build": "bun run --bun vite build",
+    "preview": "bun run --bun vite preview",
+    "prepare": "bun run --bun svelte-kit sync",
+    "check": "bun run prepare && bun run --bun svelte-check --tsconfig ./tsconfig.json",
+    "format": "bun run --bun prettier --write .",
+    "format:check": "bun run --bun prettier --check ."
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "prettier": "^3",
+    "prettier-plugin-svelte": "^4",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "animejs": "^5.0.1",
+    "svelte-i18n": "^4.0.1"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
 }
