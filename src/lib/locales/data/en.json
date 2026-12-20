@@ -1,4 +1,7 @@
 {
+  "metadata": {
+    "share_image_alt": "my avatar next to “{name} · cybersecurity and low-level systems” on {site}"
+  },
   "nav": {
     "home": "home",
     "projects": "projects",
@@ -6,8 +9,8 @@
     "contact": "contact"
   },
   "home": {
-    "title": "{name} ({handle}) | Cybersecurity Portfolio",
-    "meta_description": "Meet {name} ({handle}), a cybersecurity intern and developer focused on malware research, low-level systems, and forensic tooling.",
+    "title": "software leaves traces. i follow them | {name} ({handle})",
+    "meta_description": "i study malware, write forensic tools and tinker with linux after hours",
     "greeting": "hi, i'm {name}.",
     "short_for": "short for Selene",
     "who_am_i": "who am i?",
@@ -16,8 +19,8 @@
     "footer": "// i'll lose the beat to be complete and fall<br> // i'll be human after all"
   },
   "projects": {
-    "title": "Open-Source Projects | {name}",
-    "meta_description": "Browse {name}’s GitHub projects, experiments, and open-source contributions, with language breakdowns and links to the source code.",
+    "title": "i try things, and some end up on github | {name}",
+    "meta_description": "my github projects, experiments and open-source contributions, with source links and a breakdown by language",
     "header": "the archive",
     "description": "a collection of things i've built, experiments, and open source contributions pulled directly from my github.",
     "language_breakdown": "language breakdown",
@@ -26,8 +29,8 @@
     "own_website": "this very own website source code!"
   },
   "contact": {
-    "title": "Contact {name} | Security Research and Development",
-    "meta_description": "Get in touch with {name} about security research, software development, and collaborations. Find email and links to social profiles.",
+    "title": "i’m a message away | {name}",
+    "meta_description": "email me or send a dm if you’re up for research, a software project or a good technical chat",
     "header": "contact",
     "subheader": "available for strategic research collaborations, software development engagements, and technical security consulting.",
     "reach_out": "feel free to reach out by email or dm for collaborations, questions or just to say hi!",
@@ -41,8 +44,8 @@
     "waiting_signal": "// waiting for signal"
   },
   "uses": {
-    "title": "Developer Setup and Tools | {name}",
-    "meta_description": "Explore {name}’s daily setup for development and research, including Linux, terminal tools, hardware, and software.",
+    "title": "what i keep on my desk | {name}",
+    "meta_description": "my daily setup, from linux and windows to my keyboard, audio gear and the apps i keep open",
     "header": "/uses",
     "last_updated": "last updated: {date}",
     "description": "a collection of the tools, hardware, and software i use on a daily basis to build things and spend my free time with.",

@@ -1,4 +1,7 @@
 {
+  "metadata": {
+    "share_image_alt": "il mio avatar accanto a «{name} · cybersicurezza e sistemi a basso livello» su {site}"
+  },
   "nav": {
     "home": "home",
     "projects": "progetti",
@@ -6,8 +9,8 @@
     "contact": "contatti"
   },
   "home": {
-    "title": "{name} ({handle}) | Portfolio di cybersicurezza",
-    "meta_description": "Il portfolio di {name} ({handle}), con attività di ricerca sui malware, sviluppo di sistemi a basso livello e strumenti di analisi forense.",
+    "title": "il software lascia tracce. io le seguo | {name} ({handle})",
+    "meta_description": "studio i malware, scrivo strumenti forensi e nel tempo libero smanetto con linux",
     "greeting": "ciao, mi chiamo {name}.",
     "short_for": "abbreviativo di Selene",
     "who_am_i": "chi sono?",
@@ -16,8 +19,8 @@
     "footer": "// i'll lose the beat to be complete and fall<br> // i'll be human after all"
   },
   "projects": {
-    "title": "Progetti open source | {name}",
-    "meta_description": "Esplora i progetti, gli esperimenti e i contributi open source di {name} su GitHub, con i linguaggi utilizzati e i link al codice.",
+    "title": "faccio esperimenti e alcuni finiscono su github | {name}",
+    "meta_description": "i miei esperimenti e contributi open source su github, con link al codice e un riepilogo dei linguaggi",
     "header": "l'archivio",
     "description": "una collezione di progetti, esperimenti e contributi open source presi direttamente dal mio github.",
     "language_breakdown": "analisi linguaggi",
@@ -26,8 +29,8 @@
     "own_website": "this very own website source code!"
   },
   "contact": {
-    "title": "Contatta {name} | Ricerca e sviluppo",
-    "meta_description": "Contatta {name} per collaborazioni nella ricerca sulla sicurezza e nello sviluppo software. Trova l’indirizzo email e i profili social.",
+    "title": "ti basta scrivermi | {name}",
+    "meta_description": "per ricerca, progetti software o due chiacchiere tecniche, scrivimi via email o in dm",
     "header": "contatti",
     "subheader": "disponibilità per collaborazioni di ricerca strategica, impegni di sviluppo software e consulenza tecnica sulla sicurezza.",
     "reach_out": "puoi scrivermi via email o dm per collaborazioni, domande o anche solo per un saluto!",
@@ -41,8 +44,8 @@
     "waiting_signal": "// waiting for signal"
   },
   "uses": {
-    "title": "Ambiente di sviluppo e strumenti | {name}",
-    "meta_description": "Scopri la configurazione di {name} per lo sviluppo e la ricerca: Linux, strumenti da terminale, hardware e software.",
+    "title": "cosa tengo sulla scrivania | {name}",
+    "meta_description": "la mia postazione di tutti i giorni, da linux e windows alla tastiera, all’audio e alle app che tengo aperte",
     "header": "/uses",
     "last_updated": "ultimo aggiornamento: {date}",
     "description": "una collezione di strumenti, hardware e software in uso quotidianamente per costruire sistemi e passare il tempo libero.",

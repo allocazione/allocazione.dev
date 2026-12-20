@@ -1,4 +1,7 @@
 {
+  "metadata": {
+    "share_image_alt": "mein avatar neben „{name} · cybersicherheit und systemnahe software“ auf {site}"
+  },
   "nav": {
     "home": "home",
     "projects": "projekte",
@@ -6,8 +9,8 @@
     "contact": "kontakt"
   },
   "home": {
-    "title": "{name} ({handle}) | Portfolio für Cybersicherheit",
-    "meta_description": "Das Portfolio von {name} ({handle}) mit Schwerpunkt auf Malware-Forschung, systemnaher Entwicklung und forensischen Werkzeugen.",
+    "title": "software hinterlässt spuren. ich folge ihnen | {name} ({handle})",
+    "meta_description": "ich untersuche malware, schreibe forensik-tools und bastle in meiner freizeit an linux",
     "greeting": "hallo, ich bin {name}.",
     "short_for": "kurz für Selene",
     "who_am_i": "wer bin ich?",
@@ -16,8 +19,8 @@
     "footer": "// i'll lose the beat to be complete and fall<br> // i'll be human after all"
   },
   "projects": {
-    "title": "Open-Source-Projekte | {name}",
-    "meta_description": "GitHub-Projekte, Experimente und Open-Source-Beiträge von {name} mit einer Übersicht der Programmiersprachen und Links zum Quellcode.",
+    "title": "ich probiere dinge aus und manches landet auf github | {name}",
+    "meta_description": "meine experimente und open-source-beiträge auf github, mit links zum quellcode und einer übersicht der sprachen",
     "header": "das archiv.",
     "description": "eine sammlung von projekten, experimenten und open-source-beiträgen, die direkt von meinem github stammen.",
     "language_breakdown": "sprachenübersicht",
@@ -26,8 +29,8 @@
     "own_website": "this very own website source code!"
   },
   "contact": {
-    "title": "Kontakt zu {name} | Sicherheitsforschung und Entwicklung",
-    "meta_description": "Kontaktiere {name} für Sicherheitsforschung, Softwareentwicklung und gemeinsame Projekte. Hier findest du E-Mail und soziale Profile.",
+    "title": "du kannst mir einfach schreiben | {name}",
+    "meta_description": "für forschung, softwareprojekte oder fachgespräche erreichst du mich per e-mail oder dm",
     "header": "kontakt.",
     "subheader": "verfügbar für strategische forschungskooperationen, softwareentwicklungsaufträge und technische sicherheitsberatung.",
     "reach_out": "kontaktiere mich gerne per e-mail oder dm für zusammenarbeit, fragen oder einfach nur zum hallo sagen!",
@@ -41,8 +44,8 @@
     "waiting_signal": "// waiting for signal"
   },
   "uses": {
-    "title": "Entwicklungsumgebung und Werkzeuge | {name}",
-    "meta_description": "Die Ausstattung von {name} für Entwicklung und Forschung: Linux, Terminal-Werkzeuge, Hardware und Software.",
+    "title": "was auf meinem schreibtisch steht | {name}",
+    "meta_description": "mein alltag am schreibtisch mit linux, windows, tastatur, audio und den apps, die bei mir offen bleiben",
     "header": "/uses.",
     "last_updated": "zuletzt aktualisiert: {date}",
     "description": "eine sammlung von werkzeugen, hardware und software, die ich täglich verwende, um dinge zu bauen und meine freizeit zu verbringen.",

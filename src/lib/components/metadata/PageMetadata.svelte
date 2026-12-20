@@ -10,14 +10,19 @@
   const personId = `${homepage}#person`;
 
   const shareImage = siteUrl("/social/portfolio.jpg");
-  const shareImageAlt = `${siteConfig.fullName} · Cybersecurity and low-level systems · ${siteConfig.siteName}`;
+  const identity = {
+    name: siteConfig.fullName.toLowerCase(),
+    handle: siteConfig.github.toLowerCase(),
+  };
+  const shareImageAlt = $derived(
+    $t("metadata.share_image_alt", { values: { name: identity.name, site: siteConfig.siteName } }),
+  );
 
   const currentPage = $derived(
     sitePages.find(({ href }) => href === page.route.id || href === `${page.route.id}/`),
   );
   const canonicalUrl = $derived(currentPage && siteUrl(currentPage.href));
 
-  const identity = { name: siteConfig.fullName, handle: siteConfig.github };
   const title = $derived(currentPage && $t(`${currentPage.key}.title`, { values: identity }));
   const description = $derived(
     currentPage && $t(`${currentPage.key}.meta_description`, { values: identity }),

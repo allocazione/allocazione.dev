@@ -1,4 +1,7 @@
 {
+  "metadata": {
+    "share_image_alt": "mi avatar junto a «{name} · ciberseguridad y sistemas de bajo nivel» en {site}"
+  },
   "nav": {
     "home": "inicio",
     "projects": "proyectos",
@@ -6,8 +9,8 @@
     "contact": "contacto"
   },
   "home": {
-    "title": "{name} ({handle}) | Portafolio de ciberseguridad",
-    "meta_description": "Portfolio de {name} ({handle}), con trabajos en investigación de malware, sistemas de bajo nivel y herramientas forenses.",
+    "title": "el software deja huellas. yo las sigo | {name} ({handle})",
+    "meta_description": "analizo malware, escribo herramientas forenses y trasteo con linux en mi tiempo libre",
     "greeting": "hola, soy {name}.",
     "short_for": "abreviatura de Selene",
     "who_am_i": "¿quién soy?",
@@ -16,8 +19,8 @@
     "footer": "// i'll lose the beat to be complete and fall<br> // i'll be human after all"
   },
   "projects": {
-    "title": "Proyectos de código abierto | {name}",
-    "meta_description": "Explora los proyectos, experimentos y contribuciones de {name} en GitHub, con un desglose por lenguaje y enlaces al código fuente.",
+    "title": "hago experimentos y algunos acaban en github | {name}",
+    "meta_description": "mis experimentos y contribuciones de código abierto en github, con enlaces al código y un desglose por lenguaje",
     "header": "el archivo",
     "description": "una colección de proyectos, experimentos y contribuciones de código abierto extraídas directamente de mi github.",
     "language_breakdown": "desglose de lenguajes",
@@ -26,8 +29,8 @@
     "own_website": "this very own website source code!"
   },
   "contact": {
-    "title": "Contacto con {name} | Investigación y desarrollo",
-    "meta_description": "Contacta con {name} para colaborar en investigación de seguridad y desarrollo de software. Encuentra su correo y sus perfiles sociales.",
+    "title": "estoy a un mensaje de distancia | {name}",
+    "meta_description": "escríbeme por correo o dm para colaborar en investigación, crear software o hablar de tecnología",
     "header": "contacto",
     "subheader": "disponible para colaboraciones de investigación estratégica, compromisos de desarrollo de software y consultoría de seguridad técnica.",
     "reach_out": "escríbeme por correo electrónico o mensaje directo para colaboraciones, preguntas o simplemente para decir hola.",
@@ -41,8 +44,8 @@
     "waiting_signal": "// waiting for signal"
   },
   "uses": {
-    "title": "Entorno de desarrollo y herramientas | {name}",
-    "meta_description": "Descubre el equipo de desarrollo e investigación de {name}: Linux, herramientas de terminal, hardware y software.",
+    "title": "lo que tengo en mi escritorio | {name}",
+    "meta_description": "mi equipo de todos los días, de linux y windows a mi teclado, el audio y las apps que suelo tener abiertas",
     "header": "/uses",
     "last_updated": "última actualización: {date}",
     "description": "una colección de herramientas, hardware y software en uso a diario para construir sistemas y pasar el tempo libre.",
