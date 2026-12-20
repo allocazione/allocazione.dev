@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="w-full min-h-[70vh] flex items-center justify-center">
+<div lang="en" class="w-full min-h-[70vh] flex items-center justify-center">
   <div class="text-center">
     <p
       role="heading"

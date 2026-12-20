@@ -30,6 +30,7 @@ export async function selectLocale(language: Language) {
     }
 
     locale.set(language);
+    document.documentElement.lang = language;
     document.cookie = `locale=${language}; max-age=31536000; path=/; samesite=lax`;
   } catch (error) {
     console.error(`Could not load the ${language} translations:`, error);

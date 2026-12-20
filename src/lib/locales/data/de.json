@@ -3,6 +3,10 @@
     "share_image_alt": "mein avatar neben „{name} · cybersicherheit und systemnahe software“ auf {site}"
   },
   "nav": {
+    "main_navigation": "Hauptnavigation",
+    "change_language": "Sprache ändern",
+    "languages": "Sprachen",
+    "skip_to_content": "Zum Hauptinhalt springen",
     "home": "home",
     "projects": "projekte",
     "uses": "/uses",

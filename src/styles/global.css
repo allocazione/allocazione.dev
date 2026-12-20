@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-bg-dark: #0a0a0a;
   --color-text-soft: #d1d5db;
@@ -28,16 +60,6 @@
   opacity: 0.2;
   pointer-events: none;
   z-index: 50;
-}
-
-/* Avoid top-bar ghosting. */
-::view-transition-old(site-navigation) {
-  display: none;
-}
-
-::view-transition-new(site-navigation) {
-  animation: none;
-  mix-blend-mode: normal;
 }
 
 h1 {
@@ -139,10 +161,7 @@ html {
 }
 
 .animate-page-in > *:not(style):not(script) {
-  animation: fadeInUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  opacity: 0;
-  backface-visibility: hidden;
-  transform: translateZ(0);
+  animation: fadeInUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 @supports (animation-delay: calc(sibling-index() * 100ms)) {
@@ -191,14 +210,11 @@ html {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.8s ease-out both;
+  animation: fadeIn 0.8s ease-out;
 }
 
 @media (max-width: 767px) {
   .home-page.animate-page-in > *:not(style):not(script) {
-    animation: fadeIn 0.45s ease-out both;
-    animation-delay: 0ms;
-    transform: none;
-    backface-visibility: visible;
+    animation: fadeIn 0.45s ease-out;
   }
 }

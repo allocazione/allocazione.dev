@@ -116,6 +116,6 @@
   }
 
   .animate-stretch {
-    animation: slideInFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: slideInFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 </style>

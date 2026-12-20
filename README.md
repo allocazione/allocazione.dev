@@ -28,7 +28,7 @@ GitHub projects refresh when the site builds. [The projects loader](src/lib/feat
 
 The [stats.fm widget](src/lib/features/playback/StatsFM.svelte) polls from the browser while the page is visible. It checks the current stream first, shows recent history as a fallback, and updates immediately when the tab becomes visible again. Playback freshness also depends on when stats.fm receives it from the music service.
 
-[Anime.js](https://animejs.com/) animates the navigation and language highlights. The clock uses Bologna time, including daylight saving time.
+CSS transitions animate the navigation and language highlights. The clock uses Bologna time, including daylight saving time.
 
 The background uses [Stardust by Atle Mo](https://www.toptal.com/designers/subtlepatterns/stardust/) with [Mike Hearn's transparency adaptation](https://www.transparenttextures.com/stardust.html), shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 

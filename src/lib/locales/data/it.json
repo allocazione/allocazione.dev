@@ -3,6 +3,10 @@
     "share_image_alt": "il mio avatar accanto a «{name} · cybersicurezza e sistemi a basso livello» su {site}"
   },
   "nav": {
+    "main_navigation": "Navigazione principale",
+    "change_language": "Cambia lingua",
+    "languages": "Lingue",
+    "skip_to_content": "Vai al contenuto principale",
     "home": "home",
     "projects": "progetti",
     "uses": "/uses",

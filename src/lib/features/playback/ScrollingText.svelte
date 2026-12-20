@@ -103,8 +103,14 @@
     mask-image: none;
   }
 
-  .scrolling:focus-within .scroll-track {
+  .scroll-track:focus-within {
     animation: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .scroll-track:focus-within > [aria-hidden="true"] {
+    display: none;
   }
 
   @keyframes scroll-text {

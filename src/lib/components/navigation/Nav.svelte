@@ -126,13 +126,13 @@
 <svelte:window onclick={handleOutsideClick} onkeydown={handleEscape} />
 
 <div
-  class="top-bar fixed top-[calc(1.5rem+env(safe-area-inset-top,0px))] left-0 right-0 z-40 flex justify-center w-full pointer-events-none px-4"
+  class="fixed top-[calc(1.5rem+env(safe-area-inset-top,0px))] left-0 right-0 z-40 flex justify-center w-full pointer-events-none px-4"
 >
   <nav
     bind:this={navigation}
     onmouseleave={highlightActiveNavigation}
     class="pointer-events-auto relative flex items-center p-1 sm:p-1.5 rounded-full bg-[#1a1a1a]/70 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] max-w-full"
-    aria-label="Main Navigation"
+    aria-label={$t("nav.main_navigation")}
   >
     <div
       class="highlight absolute top-1.5 bottom-1.5 left-0 bg-white/10 rounded-full z-0 border border-white/5"
@@ -146,13 +146,13 @@
         <li>
           <a
             href={link.href}
-            data-sveltekit-preload-data={isCompact ? "off" : "tap"}
+            data-sveltekit-preload-data={isCompact ? "false" : undefined}
             onclick={(event) => highlightNavigation(event.currentTarget)}
             onmouseenter={(event) => {
               if (isCompact) return;
               highlightNavigation(event.currentTarget);
             }}
-            class="block px-3 sm:px-5 py-2 text-[11px] sm:text-sm transition-colors duration-300 lowercase tracking-wide rounded-full focus-ring touch-manipulation
+            class="block px-2 min-[360px]:px-3 sm:px-5 py-2 text-[11px] sm:text-sm transition-colors duration-300 lowercase tracking-wide rounded-full focus-ring touch-manipulation
                                 {activeLink === link ? 'text-white font-medium' : 'text-gray-400'}"
             aria-current={activeLink === link ? "page" : undefined}
           >
@@ -171,8 +171,8 @@
             if (isCompact) return;
             highlightNavigation(event.currentTarget);
           }}
-          class="px-3 sm:px-5 py-2 text-gray-400 hover:text-white transition-colors duration-300 rounded-full focus-ring flex items-center justify-center group pointer-events-auto"
-          aria-label="Change language"
+          class="px-2 min-[360px]:px-3 sm:px-5 py-2 text-gray-400 hover:text-white transition-colors duration-300 rounded-full focus-ring flex items-center justify-center group pointer-events-auto"
+          aria-label={$t("nav.change_language")}
           aria-expanded={languagePickerOpen}
           aria-controls={languagePickerOpen ? "language-picker" : undefined}
         >
@@ -203,7 +203,7 @@
             bind:this={languagePicker}
             id="language-picker"
             role="group"
-            aria-label="Languages"
+            aria-label={$t("nav.languages")}
             onmouseleave={highlightSelectedLanguage}
             transition:fly={isCompact ? { duration: 0 } : { y: 8, duration: 400, opacity: 0 }}
             class="absolute top-full left-1/2 -translate-x-1/2 mt-3 p-1 sm:p-1.5 rounded-full bg-[#1a1a1a]/70 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] z-50 flex flex-col gap-1 items-center pointer-events-auto"
@@ -229,6 +229,7 @@
                   ? 'text-white'
                   : 'text-gray-400 hover:text-white'}"
                 aria-label={language.label}
+                lang={language.code}
               >
                 <img
                   src={language.flag}
@@ -246,17 +247,18 @@
 </div>
 
 <style>
-  .top-bar {
-    view-transition-name: site-navigation;
-  }
-
   .highlight {
     opacity: 0;
   }
 
   @media (min-width: 640px) {
     .highlight {
-      --highlight-duration-ms: 300;
+      transition:
+        transform 300ms,
+        width 300ms,
+        height 300ms,
+        opacity 300ms;
+      transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
     }
   }
 

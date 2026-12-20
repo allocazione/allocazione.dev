@@ -179,7 +179,12 @@
   });
 </script>
 
-<div class="relative z-10 flex flex-col h-full w-full">
+<div
+  class={[
+    "relative z-10 flex h-full w-full flex-col justify-center",
+    siteConfig.statsFmUser && "min-h-24 md:min-h-32",
+  ]}
+>
   {#if loading}
     <div class="animate-pulse flex gap-4 w-full" in:fade={{ duration: 300 }}>
       <div class="w-16 h-16 bg-white/5 rounded-xl shrink-0"></div>

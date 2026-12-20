@@ -64,7 +64,7 @@
       <div
         class="flex items-center gap-2 mb-6 opacity-40 transition-opacity duration-500 card-date"
       >
-        <span class="text-[9px] font-space-mono text-gray-400 tracking-widest lowercase">
+        <span lang="en" class="text-[9px] font-space-mono text-gray-400 tracking-widest lowercase">
           last updated <time datetime={updatedAt}>{updateDate}</time>
         </span>
       </div>
@@ -89,6 +89,10 @@
 </a>
 
 <style>
+  a:focus-visible {
+    outline-offset: -4px;
+  }
+
   @media (hover: hover) {
     a:hover {
       background-color: rgba(255, 255, 255, 0.02);

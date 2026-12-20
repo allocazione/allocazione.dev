@@ -15,9 +15,22 @@
   }
 
   $effect(() => {
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    let interval: ReturnType<typeof setInterval> | undefined;
+
+    function syncClock() {
+      clearInterval(interval);
+      if (document.hidden) return;
+
+      updateTime();
+      interval = setInterval(updateTime, 1000);
+    }
+
+    syncClock();
+    document.addEventListener("visibilitychange", syncClock);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", syncClock);
+    };
   });
 </script>
 
@@ -34,7 +47,7 @@
   </div>
 
   <div class="mt-4 flex flex-col items-center gap-1">
-    <span class="text-[10px] text-gray-500 tracking-widest mt-1">in Bologna, Italy</span>
+    <span lang="en" class="text-[10px] text-gray-500 tracking-widest mt-1">in Bologna, Italy</span>
   </div>
 </div>
 

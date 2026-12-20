@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { onNavigate } from "$app/navigation";
+  import { t } from "svelte-i18n";
 
   import "../styles/global.css";
 
@@ -14,18 +14,6 @@
   onMount(() => {
     restoreLocale();
   });
-
-  onNavigate((navigation) => {
-    if (!document.startViewTransition || matchMedia("(width < 768px)").matches) return;
-
-    return new Promise((resolve) => {
-      const transition = document.startViewTransition(async () => {
-        resolve();
-        await navigation.complete;
-      });
-      transition.updateCallbackDone.catch(resolve);
-    });
-  });
 </script>
 
 <PageMetadata />
@@ -34,7 +22,7 @@
   href="#main-content"
   class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium"
 >
-  Skip to main content
+  {$t("nav.skip_to_content")}
 </a>
 
 <div class="overlay" aria-hidden="true"></div>
